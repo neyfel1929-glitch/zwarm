@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swarm — Tam Ekran Harita</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swarm-orange': '#FF9F1C',
+        'coin-gold': '#FFB800',
+        'venue-blue': '#1D8FE1',
+        'light-primary': '#9A4100',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C25300',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB700',
+        'light-on-secondary-container': '#6B4B00',
+        'light-tertiary': '#00609B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0079C3',
+        'light-on-tertiary-container': '#FDFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251913',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#ECD5CC',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FFEAE1',
+        'light-surface-container-high': '#FBE3D9',
+        'light-surface-container-highest': '#F5DED4',
+        'light-on-surface': '#251913',
+        'light-surface-variant': '#FDDCCD',
+        'light-on-surface-variant': '#584237',
+        'light-outline': '#8C7265',
+        'light-outline-variant': '#DFC0B2',
+        'light-inverse-surface': '#3B2D27',
+        'light-inverse-on-surface': '#FFEDE6',
+        'light-inverse-primary': '#FFB691',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB691',
+        'dark-on-primary': '#552000',
+        'dark-primary-container': '#EA6B19',
+        'dark-on-primary-container': '#481A00',
+        'dark-secondary': '#FFDB9D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#FEB700',
+        'dark-on-secondary-container': '#6B4B00',
+        'dark-tertiary': '#9BCBFF',
+        'dark-on-tertiary': '#003256',
+        'dark-tertiary-container': '#2B96E8',
+        'dark-on-tertiary-container': '#002A48',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C110B',
+        'dark-on-background': '#F5DED4',
+        'dark-surface': '#1C110B',
+        'dark-surface-dim': '#1C110B',
+        'dark-surface-bright': '#44362F',
+        'dark-surface-container-lowest': '#160C07',
+        'dark-surface-container-low': '#251913',
+        'dark-surface-container': '#291D17',
+        'dark-surface-container-high': '#342721',
+        'dark-surface-container-highest': '#40322B',
+        'dark-on-surface': '#F5DED4',
+        'dark-surface-variant': '#584237',
+        'dark-on-surface-variant': '#DFC0B2',
+        'dark-outline': '#A78B7E',
+        'dark-outline-variant': '#584237',
+        'dark-inverse-surface': '#F5DED4',
+        'dark-inverse-on-surface': '#3B2D27',
+        'dark-inverse-primary': '#9E4200',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+        'checkin-pop': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'checkin-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'checkin-pop': 'cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto bg-light-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-primary-container text-light-on-primary-container px-gutter-md py-gutter-sm shadow-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../swarm-feed/SwarmCheckinFeed.html" aria-label="Akışa dön" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-light-on-primary-container">İstanbul Haritası</h1>
+        </div>
+      </div>
+
+      <a href="../plans/PlanlarVeMesajlar.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">campaign</span>
+        <span>Plan At</span>
+      </a>
+    </header>
+
+    <!-- Map Filter Chips -->
+    <section aria-label="Harita katmanları" class="px-page-margin py-gutter-sm bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center gap-gutter-sm overflow-x-auto">
+      <button type="button" data-layer="friends" class="map-filter inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-8 rounded-full bg-light-primary text-light-on-primary border border-light-primary shrink-0 transition-colors">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">group</span>
+        <span class="font-label text-label-sm">Arkadaşlar (4)</span>
+      </button>
+
+      <button type="button" data-layer="history" class="map-filter inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0 transition-colors">
+        <span class="material-symbols-outlined text-[16px]">history</span>
+        <span class="font-label text-label-sm">Geçmişim (128)</span>
+      </button>
+
+      <button type="button" data-layer="mayors" class="map-filter inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0 transition-colors">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">crown</span>
+        <span class="font-label text-label-sm">Başkanlıklar</span>
+      </button>
+    </section>
+
+    <!-- Full Interactive Map Canvas -->
+    <main class="flex-1 relative flex flex-col justify-between overflow-hidden min-h-[540px] bg-light-surface-container-low">
+      <img src="images/image_1.png" alt="İstanbul check-in haritası" class="absolute inset-0 w-full h-full object-cover">
+
+      <!-- Neighborhood Summary Pill -->
+      <div class="relative z-10 p-gutter-md flex items-center justify-between">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface shadow-md">
+          <span class="material-symbols-outlined text-[16px] text-coin-gold" style="font-variation-settings: &#39;FILL&#39; 1;">explore</span>
+          <span id="map-layer-label" class="font-label text-label-sm">Beyoğlu • Kadıköy • Beşiktaş</span>
+        </div>
+
+        <button type="button" id="recenter-btn" aria-label="Konumuma odaklan" class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant shadow-md flex items-center justify-center hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">my_location</span>
+        </button>
+      </div>
+
+      <!-- Interactive Map Pins -->
+      <div class="relative z-10 flex-1 w-full">
+        <!-- Pin 1: Elif @ Kronotrop -->
+        <button type="button" onclick="selectPin(this, &#39;Elif Yılmaz&#39;, &#39;Kronotrop Coffee&#39;, &#39;Cihangir, Beyoğlu • 2 dk önce&#39;, &#39;Belediye Başkanı • 14 check-in&#39;)" class="map-pin absolute top-8 left-10 flex flex-col items-center gap-gutter-xs group">
+          <div class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high border-2 border-coin-gold shadow-lg group-hover:scale-105 transition-transform">
+            <img src="images/image_2.png" alt="Elif Yılmaz" class="w-full h-full object-cover">
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm shadow">Kronotrop</span>
+        </button>
+
+        <!-- Pin 2: Mert @ Minoa -->
+        <button type="button" onclick="selectPin(this, &#39;Mert Kaya&#39;, &#39;Minoa Kitap &amp; Kafe&#39;, &#39;Akaretler, Beşiktaş • 18 dk önce&#39;, &#39;Kitap Kurdu Çıkartması&#39;)" class="map-pin absolute top-20 right-8 flex flex-col items-center gap-gutter-xs group">
+          <div class="w-11 h-11 rounded-full overflow-hidden bg-light-surface-container-high border-2 border-light-surface-container-lowest shadow-lg group-hover:scale-105 transition-transform">
+            <img src="images/image_3.png" alt="Mert Kaya" class="w-full h-full object-cover">
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm shadow">Minoa</span>
+        </button>
+
+        <!-- Pin 3: Selin @ Moda Sahil -->
+        <button type="button" onclick="selectPin(this, &#39;Selin Demir&#39;, &#39;Moda Sahil Parkı&#39;, &#39;Moda, Kadıköy • 42 dk önce&#39;, &#39;Sahil Gezgini • 450 m&#39;)" class="map-pin absolute bottom-20 left-12 flex flex-col items-center gap-gutter-xs group">
+          <div class="w-11 h-11 rounded-full overflow-hidden bg-light-surface-container-high border-2 border-light-tertiary shadow-lg group-hover:scale-105 transition-transform">
+            <img src="images/image_4.png" alt="Selin Demir" class="w-full h-full object-cover">
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm shadow">Moda Sahil</span>
+        </button>
+
+        <!-- Pin 4: Caner @ Çiya -->
+        <button type="button" onclick="selectPin(this, &#39;Caner Özkan&#39;, &#39;Çiya Sofrası&#39;, &#39;Kadıköy Çarşı • 1 sa önce&#39;, &#39;Belediye Başkanı • 19 check-in&#39;)" class="map-pin absolute bottom-12 right-12 flex flex-col items-center gap-gutter-xs group">
+          <div class="w-11 h-11 rounded-full overflow-hidden bg-light-surface-container-high border-2 border-light-primary-container shadow-lg group-hover:scale-105 transition-transform">
+            <img src="images/image_5.png" alt="Caner Özkan" class="w-full h-full object-cover">
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm shadow">Çiya Sofrası</span>
+        </button>
+      </div>
+
+      <!-- Bottom Selected Pin Preview Card -->
+      <section aria-label="Seçili mekan özeti" class="relative z-20 p-gutter-md">
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-11 h-11 rounded-full overflow-hidden bg-light-surface-container-high border-2 border-coin-gold shrink-0">
+                <img id="pin-avatar" src="images/image_2.png" alt="Elif Yılmaz" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h2 id="pin-venue" class="font-headline text-title-md text-light-on-surface">Kronotrop Coffee</h2>
+                <p id="pin-user" class="font-body text-body-sm text-light-on-surface-variant">Elif Yılmaz • Cihangir, Beyoğlu • 2 dk önce</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">crown</span>
+              <span class="font-label text-label-sm">Başkan</span>
+            </span>
+          </div>
+
+          <p id="pin-badge" class="font-body text-body-sm text-light-primary">Belediye Başkanı • 14 check-in</p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <a href="../venue-detail-search/MekanDetayVeArama.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-11 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]">storefront</span>
+              <span>Mekan Detayı</span>
+            </a>
+            <a href="../checkin-composer/CheckinOlustur.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-11 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm hover:bg-light-primary">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">location_on</span>
+              <span>Burada Check-in</span>
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.map-filter');
+    const layerLabel = document.getElementById('map-layer-label');
+    const layerLabels = {
+      friends: 'Beyoğlu • Kadıköy • Beşiktaş',
+      history: 'Son 30 günde 18 semt keşfedildi',
+      mayors: 'Aktif ve yarışılan başkanlıklar'
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        });
+        btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        layerLabel.textContent = layerLabels[btn.dataset.layer] || layerLabels.friends;
+      });
+    });
+
+    function selectPin(pinBtn, user, venue, meta, badge) {
+      document.getElementById('pin-venue').textContent = venue;
+      document.getElementById('pin-user').textContent = user + ' • ' + meta;
+      const img = pinBtn.querySelector('img');
+      if (img) {
+        document.getElementById('pin-avatar').src = img.src;
+      }
+      document.getElementById('pin-avatar').alt = user;
+      document.getElementById('pin-badge').textContent = badge;
+    }
+
+    document.getElementById('recenter-btn').addEventListener('click', () => {
+      layerLabel.textContent = 'Konumun: Cihangir, Beyoğlu';
+    });
+  </script>
+
+
+</body></html>

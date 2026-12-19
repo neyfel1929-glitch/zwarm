@@ -1,0 +1,17 @@
+{
+  "name": "Swarm Classic",
+  "short_name": "Swarm",
+  "description": "Arkadaşlarla check-in yap, mekân keşfet, başkanlıkları topla ve şehir serilerini sürdür.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8F6",
+  "theme_color": "#C25300",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/src/assets/images/user_avatar_portrait_1797717071478.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
+  ]
+}

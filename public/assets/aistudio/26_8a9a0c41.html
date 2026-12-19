@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swarm — Liderlik Sıralaması</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swarm-orange': '#FF9F1C',
+        'coin-gold': '#FFB800',
+        'venue-blue': '#1D8FE1',
+        'light-primary': '#9A4100',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C25300',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB700',
+        'light-on-secondary-container': '#6B4B00',
+        'light-tertiary': '#00609B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0079C3',
+        'light-on-tertiary-container': '#FDFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251913',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#ECD5CC',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FFEAE1',
+        'light-surface-container-high': '#FBE3D9',
+        'light-surface-container-highest': '#F5DED4',
+        'light-on-surface': '#251913',
+        'light-surface-variant': '#FDDCCD',
+        'light-on-surface-variant': '#584237',
+        'light-outline': '#8C7265',
+        'light-outline-variant': '#DFC0B2',
+        'light-inverse-surface': '#3B2D27',
+        'light-inverse-on-surface': '#FFEDE6',
+        'light-inverse-primary': '#FFB691',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB691',
+        'dark-on-primary': '#552000',
+        'dark-primary-container': '#EA6B19',
+        'dark-on-primary-container': '#481A00',
+        'dark-secondary': '#FFDB9D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#FEB700',
+        'dark-on-secondary-container': '#6B4B00',
+        'dark-tertiary': '#9BCBFF',
+        'dark-on-tertiary': '#003256',
+        'dark-tertiary-container': '#2B96E8',
+        'dark-on-tertiary-container': '#002A48',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C110B',
+        'dark-on-background': '#F5DED4',
+        'dark-surface': '#1C110B',
+        'dark-surface-dim': '#1C110B',
+        'dark-surface-bright': '#44362F',
+        'dark-surface-container-lowest': '#160C07',
+        'dark-surface-container-low': '#251913',
+        'dark-surface-container': '#291D17',
+        'dark-surface-container-high': '#342721',
+        'dark-surface-container-highest': '#40322B',
+        'dark-on-surface': '#F5DED4',
+        'dark-surface-variant': '#584237',
+        'dark-on-surface-variant': '#DFC0B2',
+        'dark-outline': '#A78B7E',
+        'dark-outline-variant': '#584237',
+        'dark-inverse-surface': '#F5DED4',
+        'dark-inverse-on-surface': '#3B2D27',
+        'dark-inverse-primary': '#9E4200',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+        'checkin-pop': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'checkin-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'checkin-pop': 'cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto bg-light-background flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Swarm App Bar (Shared Destination Shell) -->
+    <header class="sticky top-0 z-30 bg-light-primary-container text-light-on-primary-container px-gutter-md py-gutter-sm shadow-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-coin-gold text-light-on-surface flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">hive</span>
+        </div>
+        <h1 class="font-headline text-headline-md text-light-on-primary-container tracking-tight">Swarm</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">monetization_on</span>
+          <span class="font-mono text-mono-sm tabular-nums">1.420</span>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bildirimler" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md px-page-margin pt-gutter-md">
+
+      <!-- Period Header & Countdown -->
+      <section aria-label="Sıralama dönemi" class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Liderlik Tablosu</h2>
+          <p id="reset-countdown" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Kapanışa 2 gün 14 saat kaldı</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" data-period="week" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="period-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-8 rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Bu Hafta</span>
+          </button>
+
+          <button type="button" data-period="all" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="period-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Toplam</span>
+          </button>
+        </div>
+      </section>
+
+      <a href="../challenges/Gorevler.html" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container transition-colors">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;">emoji_events</span>
+          <span class="font-title text-title-sm text-light-on-surface">Haftalık Görevler: 1 ödülün hazır!</span>
+        </div>
+        <span class="font-label text-label-sm text-light-primary shrink-0">Gör</span>
+      </a>
+
+      <a href="../coin-market/AltinDukkani.html" class="rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-sm flex items-center justify-between gap-gutter-sm hover:opacity-95 transition-opacity">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">storefront</span>
+          <span class="font-title text-title-sm">Altın Dükkânı: 420 Altın harcanmayı bekliyor</span>
+        </div>
+        <span class="font-label text-label-sm shrink-0">Aç</span>
+      </a>
+
+      <!-- Top 3 Podium Card -->
+      <section aria-label="İlk üç sıra">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm">
+          <div class="grid grid-cols-3 gap-gutter-sm items-end text-center pt-gutter-sm">
+
+            <!-- #2 Mert Kaya -->
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <div class="relative">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Mert Kaya" class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high border-2 border-light-outline-variant">
+                  <img src="images/image_1.png" alt="Mert Kaya" class="w-full h-full object-cover">
+                </div>
+                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm flex items-center justify-center border border-light-outline-variant tabular-nums">2</span>
+              </div>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Mert K.</span>
+              <span id="podium-2-coins" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1.610</span>
+            </div>
+
+            <!-- #1 Elif Yılmaz -->
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[20px] text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">crown</span>
+              <div class="relative">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Elif Yılmaz" class="w-16 h-16 rounded-full overflow-hidden bg-light-surface-container-high border-2 border-coin-gold shadow-sm">
+                  <img src="images/image_2.png" alt="Elif Yılmaz" class="w-full h-full object-cover">
+                </div>
+                <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm flex items-center justify-center border border-light-surface-container-lowest tabular-nums">1</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Elif Y.</span>
+              <span id="podium-1-coins" class="font-mono text-mono-sm text-light-secondary tabular-nums">1.840</span>
+            </div>
+
+            <!-- #3 Selin Demir -->
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <div class="relative">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Selin Demir" class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high border-2 border-light-outline-variant">
+                  <img src="images/image_3.png" alt="Selin Demir" class="w-full h-full object-cover">
+                </div>
+                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm flex items-center justify-center border border-light-outline-variant tabular-nums">3</span>
+              </div>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Selin D.</span>
+              <span id="podium-3-coins" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1.515</span>
+            </div>
+
+          </div>
+        </article>
+      </section>
+
+      <!-- Your Rank Highlight -->
+      <section aria-label="Senin sıran" class="rounded-md bg-light-surface-container border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums">#4</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-sm text-light-on-surface">Senin Sıralaman</span>
+            <span id="your-gap" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3. sıraya 95 Altın kaldı</span>
+          </div>
+        </div>
+        <span id="your-coins" class="font-mono text-mono-sm text-light-primary tabular-nums">1.420 Altın</span>
+      </section>
+
+      <!-- Full Ranked Friends List -->
+      <section aria-label="Tüm arkadaş sıralaması" class="flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-md text-light-on-surface">Arkadaşların</h3>
+
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden">
+
+          <!-- Row 1 -->
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-5 font-mono text-mono-sm text-light-secondary tabular-nums">1</span>
+              <div class="w-10 h-10 rounded-full overflow-hidden shrink-0">
+                <img src="images/image_2.png" alt="Elif Yılmaz" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface">Elif Yılmaz</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18 check-in • 3 Başkanlık</span>
+              </div>
+            </div>
+            <span data-week="1.840" data-all="24.650" class="row-coins font-mono text-mono-sm text-light-secondary tabular-nums">1.840</span>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2</span>
+              <div class="w-10 h-10 rounded-full overflow-hidden shrink-0">
+                <img src="images/image_1.png" alt="Mert Kaya" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface">Mert Kaya</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15 check-in • 5 gün seri</span>
+              </div>
+            </div>
+            <span data-week="1.610" data-all="19.320" class="row-coins font-mono text-mono-sm text-light-on-surface tabular-nums">1.610</span>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3</span>
+              <div class="w-10 h-10 rounded-full overflow-hidden shrink-0">
+                <img src="images/image_3.png" alt="Selin Demir" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface">Selin Demir</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14 check-in • 2 çıkartma</span>
+              </div>
+            </div>
+            <span data-week="1.515" data-all="17.890" class="row-coins font-mono text-mono-sm text-light-on-surface tabular-nums">1.515</span>
+          </div>
+
+          <!-- Row 4 (You) -->
+          <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-5 font-mono text-mono-sm text-light-primary tabular-nums">4</span>
+              <!-- COMPONENT: avatar-initials -->
+              <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Sen" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">SN</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-primary">Sen</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12 check-in • 1 Başkanlık</span>
+              </div>
+            </div>
+            <span data-week="1.420" data-all="15.420" class="row-coins font-mono text-mono-sm text-light-primary tabular-nums">1.420</span>
+          </div>
+
+          <!-- Row 5 -->
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5</span>
+              <div class="w-10 h-10 rounded-full overflow-hidden shrink-0">
+                <img src="images/image_4.png" alt="Caner Özkan" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface">Caner Özkan</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 check-in • 1 Başkanlık</span>
+              </div>
+            </div>
+            <span data-week="1.190" data-all="12.140" class="row-coins font-mono text-mono-sm text-light-on-surface tabular-nums">1.190</span>
+          </div>
+
+          <!-- Row 6 -->
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">6</span>
+              <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Deniz Aksoy" class="w-10 h-10 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">DA</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface">Deniz Aksoy</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">8 check-in</span>
+              </div>
+            </div>
+            <span data-week="940" data-all="9.860" class="row-coins font-mono text-mono-sm text-light-on-surface tabular-nums">940</span>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared Destination Shell) -->
+    <nav aria-label="Ana gezinme" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-xs flex items-center justify-between">
+      <a href="../swarm-feed/SwarmCheckinFeed.html" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-[22px]">dynamic_feed</span>
+        <span class="font-label text-label-sm">Akış</span>
+      </a>
+
+      <a href="../venue-detail-search/MekanDetayVeArama.html" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-[22px]">explore</span>
+        <span class="font-label text-label-sm">Yakında</span>
+      </a>
+
+      <!-- Central Floating Check-in Button -->
+      <a href="../checkin-composer/CheckinOlustur.html" aria-label="Yeni check-in yap" class="-mt-7 w-14 h-14 rounded-full bg-light-primary-container text-light-on-primary-container shadow-lg border-4 border-light-surface-container-lowest flex items-center justify-center hover:bg-light-primary active:scale-95 transition-transform duration-checkin-pop ease-checkin-pop">
+        <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">location_on</span>
+      </a>
+
+      <a href="../leaderboard/LiderlikSiralamasi.html" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">emoji_events</span>
+        <span class="font-label text-label-sm">Liderler</span>
+      </a>
+
+      <a href="../profile/ProfilVeCikartmalar.html" class="flex flex-col items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span class="font-label text-label-sm">Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.period-chip').forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        var period = chip.getAttribute('data-period');
+        document.querySelectorAll('.period-chip').forEach(function(c) {
+          c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        });
+        chip.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        chip.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+
+        document.querySelectorAll('.row-coins').forEach(function(el) {
+          el.textContent = el.getAttribute('data-' + period);
+        });
+
+        if (period === 'all') {
+          document.getElementById('podium-1-coins').textContent = '24.650';
+          document.getElementById('podium-2-coins').textContent = '19.320';
+          document.getElementById('podium-3-coins').textContent = '17.890';
+          document.getElementById('your-coins').textContent = '15.420 Altın';
+          document.getElementById('your-gap').textContent = '3. sıraya 2.470 Altın kaldı';
+          document.getElementById('reset-countdown').textContent = 'Tüm zamanların toplam puanı';
+        } else {
+          document.getElementById('podium-1-coins').textContent = '1.840';
+          document.getElementById('podium-2-coins').textContent = '1.610';
+          document.getElementById('podium-3-coins').textContent = '1.515';
+          document.getElementById('your-coins').textContent = '1.420 Altın';
+          document.getElementById('your-gap').textContent = '3. sıraya 95 Altın kaldı';
+          document.getElementById('reset-countdown').textContent = 'Kapanışa 2 gün 14 saat kaldı';
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

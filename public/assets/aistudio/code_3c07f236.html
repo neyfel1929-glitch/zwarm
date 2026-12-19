@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swarm — Açılış ve Tanıtım</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swarm-orange': '#FF9F1C',
+        'coin-gold': '#FFB800',
+        'venue-blue': '#1D8FE1',
+        'light-primary': '#9A4100',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C25300',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB700',
+        'light-on-secondary-container': '#6B4B00',
+        'light-tertiary': '#00609B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0079C3',
+        'light-on-tertiary-container': '#FDFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251913',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#ECD5CC',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FFEAE1',
+        'light-surface-container-high': '#FBE3D9',
+        'light-surface-container-highest': '#F5DED4',
+        'light-on-surface': '#251913',
+        'light-surface-variant': '#FDDCCD',
+        'light-on-surface-variant': '#584237',
+        'light-outline': '#8C7265',
+        'light-outline-variant': '#DFC0B2',
+        'light-inverse-surface': '#3B2D27',
+        'light-inverse-on-surface': '#FFEDE6',
+        'light-inverse-primary': '#FFB691',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB691',
+        'dark-on-primary': '#552000',
+        'dark-primary-container': '#EA6B19',
+        'dark-on-primary-container': '#481A00',
+        'dark-secondary': '#FFDB9D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#FEB700',
+        'dark-on-secondary-container': '#6B4B00',
+        'dark-tertiary': '#9BCBFF',
+        'dark-on-tertiary': '#003256',
+        'dark-tertiary-container': '#2B96E8',
+        'dark-on-tertiary-container': '#002A48',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C110B',
+        'dark-on-background': '#F5DED4',
+        'dark-surface': '#1C110B',
+        'dark-surface-dim': '#1C110B',
+        'dark-surface-bright': '#44362F',
+        'dark-surface-container-lowest': '#160C07',
+        'dark-surface-container-low': '#251913',
+        'dark-surface-container': '#291D17',
+        'dark-surface-container-high': '#342721',
+        'dark-surface-container-highest': '#40322B',
+        'dark-on-surface': '#F5DED4',
+        'dark-surface-variant': '#584237',
+        'dark-on-surface-variant': '#DFC0B2',
+        'dark-outline': '#A78B7E',
+        'dark-outline-variant': '#584237',
+        'dark-inverse-surface': '#F5DED4',
+        'dark-inverse-on-surface': '#3B2D27',
+        'dark-inverse-primary': '#9E4200',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+        'checkin-pop': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'checkin-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'checkin-pop': 'cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-primary-container text-light-on-primary-container antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto bg-light-primary-container flex flex-col justify-between p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Skip -->
+    <header class="flex items-center justify-between pt-gutter-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[24px] text-coin-gold" style="font-variation-settings: &#39;FILL&#39; 1;">hive</span>
+        <span class="font-headline text-title-md text-light-on-primary-container">Swarm</span>
+      </div>
+      <a href="../auth/GirisVeKarsilama.html" class="font-label text-label-sm text-light-on-primary-container underline">Atla</a>
+    </header>
+
+    <!-- Interactive Onboarding Slides -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-lg py-gutter-lg text-center">
+      <div class="w-full rounded-xl overflow-hidden border-2 border-light-on-primary-container/20 shadow-lg bg-light-surface-container-lowest">
+        <img src="images/image_1.png" alt="Swarm şehir haritası" class="w-full h-48 object-cover">
+      </div>
+
+      <div id="slide-1" class="slide-panel flex flex-col items-center gap-gutter-sm">
+        <div class="w-14 h-14 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">location_on</span>
+        </div>
+        <h1 class="font-display text-display-lg-mobile text-light-on-primary-container text-balance">Nerede Olduğunu Paylaş</h1>
+        <p class="font-body text-body-lg text-light-on-primary-container max-w-xs text-pretty">
+          Tek dokunuşla check-in yap, yakındaki arkadaşlarını haritada gör ve anında buluş.
+        </p>
+      </div>
+
+      <div id="slide-2" hidden class="slide-panel flex flex-col items-center gap-gutter-sm">
+        <div class="w-14 h-14 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">crown</span>
+        </div>
+        <h1 class="font-display text-display-lg-mobile text-light-on-primary-container text-balance">Belediye Başkanı Ol</h1>
+        <p class="font-body text-body-lg text-light-on-primary-container max-w-xs text-pretty">
+          Favori kafelerine en sık giden sen ol, tacı kap ve haftalık altın sıralamasında zirveye çık.
+        </p>
+      </div>
+
+      <div id="slide-3" hidden class="slide-panel flex flex-col items-center gap-gutter-sm">
+        <div class="w-14 h-14 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">emoji_events</span>
+        </div>
+        <h1 class="font-display text-display-lg-mobile text-light-on-primary-container text-balance">Çıkartmaları Topla</h1>
+        <p class="font-body text-body-lg text-light-on-primary-container max-w-xs text-pretty">
+          Yeni semtler keşfettikçe özel çıkartmaların kilidini aç ve altın çarpanını artır.
+        </p>
+      </div>
+
+      <!-- Step Dots -->
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="showSlide(1)" aria-label="Adım 1" class="step-dot w-6 h-2 rounded-full bg-coin-gold transition-all"></button>
+        <button type="button" onclick="showSlide(2)" aria-label="Adım 2" class="step-dot w-2 h-2 rounded-full bg-light-surface-container-lowest/40 transition-all"></button>
+        <button type="button" onclick="showSlide(3)" aria-label="Adım 3" class="step-dot w-2 h-2 rounded-full bg-light-surface-container-lowest/40 transition-all"></button>
+      </div>
+    </main>
+
+    <!-- Bottom Auth Actions -->
+    <footer class="flex flex-col gap-gutter-sm pb-gutter-sm">
+      <a href="../signup/KayitOl.html" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg shadow-sm hover:opacity-95 transition-opacity">
+        <span>Hemen Kayıt Ol</span>
+      </a>
+
+      <a href="../auth/GirisVeKarsilama.html" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity">
+        <span>Zaten Hesabım Var — Giriş Yap</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    function showSlide(n) {
+      document.querySelectorAll('.slide-panel').forEach(function(p, idx) {
+        p.hidden = (idx + 1) !== n;
+      });
+      document.querySelectorAll('.step-dot').forEach(function(d, idx) {
+        if (idx + 1 === n) {
+          d.classList.remove('w-2', 'bg-light-surface-container-lowest/40');
+          d.classList.add('w-6', 'bg-coin-gold');
+        } else {
+          d.classList.remove('w-6', 'bg-coin-gold');
+          d.classList.add('w-2', 'bg-light-surface-container-lowest/40');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

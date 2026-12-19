@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swarm — Kahve ve İkram Gönder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swarm-orange': '#FF9F1C',
+        'coin-gold': '#FFB800',
+        'venue-blue': '#1D8FE1',
+        'light-primary': '#9A4100',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C25300',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB700',
+        'light-on-secondary-container': '#6B4B00',
+        'light-tertiary': '#00609B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0079C3',
+        'light-on-tertiary-container': '#FDFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251913',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#ECD5CC',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FFEAE1',
+        'light-surface-container-high': '#FBE3D9',
+        'light-surface-container-highest': '#F5DED4',
+        'light-on-surface': '#251913',
+        'light-surface-variant': '#FDDCCD',
+        'light-on-surface-variant': '#584237',
+        'light-outline': '#8C7265',
+        'light-outline-variant': '#DFC0B2',
+        'light-inverse-surface': '#3B2D27',
+        'light-inverse-on-surface': '#FFEDE6',
+        'light-inverse-primary': '#FFB691',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB691',
+        'dark-on-primary': '#552000',
+        'dark-primary-container': '#EA6B19',
+        'dark-on-primary-container': '#481A00',
+        'dark-secondary': '#FFDB9D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#FEB700',
+        'dark-on-secondary-container': '#6B4B00',
+        'dark-tertiary': '#9BCBFF',
+        'dark-on-tertiary': '#003256',
+        'dark-tertiary-container': '#2B96E8',
+        'dark-on-tertiary-container': '#002A48',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C110B',
+        'dark-on-background': '#F5DED4',
+        'dark-surface': '#1C110B',
+        'dark-surface-dim': '#1C110B',
+        'dark-surface-bright': '#44362F',
+        'dark-surface-container-lowest': '#160C07',
+        'dark-surface-container-low': '#251913',
+        'dark-surface-container': '#291D17',
+        'dark-surface-container-high': '#342721',
+        'dark-surface-container-highest': '#40322B',
+        'dark-on-surface': '#F5DED4',
+        'dark-surface-variant': '#584237',
+        'dark-on-surface-variant': '#DFC0B2',
+        'dark-outline': '#A78B7E',
+        'dark-outline-variant': '#584237',
+        'dark-inverse-surface': '#F5DED4',
+        'dark-inverse-on-surface': '#3B2D27',
+        'dark-inverse-primary': '#9E4200',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+        'checkin-pop': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'checkin-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'checkin-pop': 'cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto bg-light-background flex flex-col relative pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-primary-container text-light-on-primary-container px-gutter-md py-gutter-sm shadow-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../venue-radar/TanismaRadari.html" aria-label="Tanışma radarına dön" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-light-on-primary-container">İkram Gönder</h1>
+      </div>
+
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">monetization_on</span>
+        <span id="treat-coins" class="font-mono text-mono-sm tabular-nums">1.420</span>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md px-page-margin pt-gutter-md">
+
+      <!-- Recipient Card -->
+      <section aria-label="İkram alıcısı" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md">
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high text-light-on-surface border-2 border-coin-gold shrink-0">
+          <img src="images/image_1.png" alt="Deniz Aydın" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-surface">Deniz Aydın&#39;a Jest Yap</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Kronotrop Coffee • Kabul ederse kasadan kuponla alır</span>
+        </div>
+      </section>
+
+      <!-- Menu Item Picker -->
+      <section aria-label="İkram seçimi" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface">Ne Ismarlamak İstersin?</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" onclick="pickTreat(this, &#39;Filtre Kahve&#39;, 120)" class="treat-item rounded-md bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md flex items-center justify-between text-left">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">local_cafe</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface">Filtre Kahve / V60</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Günün taze demlemesi</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">120 Altın</span>
+          </button>
+
+          <button type="button" onclick="pickTreat(this, &#39;Iced Matcha Latte&#39;, 160)" class="treat-item rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between text-left">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container text-light-tertiary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">local_bar</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface">Iced Matcha / Latte</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Buzlu veya sıcak seçenek</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">160 Altın</span>
+          </button>
+
+          <button type="button" onclick="pickTreat(this, &#39;San Sebastian Cheesecake&#39;, 190)" class="treat-item rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between text-left">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-sm text-light-on-surface">Tatlı &amp; Kurabiye</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Mekânın popüler tatlısı</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">190 Altın</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Gift Note & Send -->
+      <form id="treat-form" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">İkram Notun</span>
+          <input type="text" value="Günün kahvesi benden olsun, keyifli çalışmalar!" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <button id="treat-submit" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg shadow-sm hover:bg-light-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">card_giftcard</span>
+          <span id="treat-btn-label">Filtre Kahve Gönder (120 Altın)</span>
+        </button>
+
+        <div id="treat-sent" hidden class="rounded bg-light-surface-container text-light-primary p-gutter-sm flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          <span class="font-label text-label-sm">İkram kuponu iletildi! Kabul edilirse sohbet açılacak.</span>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    let selectedName = 'Filtre Kahve';
+    let selectedCost = 120;
+    let totalCoins = 1420;
+
+    function pickTreat(btn, name, cost) {
+      selectedName = name;
+      selectedCost = cost;
+      document.querySelectorAll('.treat-item').forEach((el) => {
+        el.classList.remove('border-2', 'border-light-primary');
+        el.classList.add('border', 'border-light-outline-variant');
+      });
+      btn.classList.remove('border', 'border-light-outline-variant');
+      btn.classList.add('border-2', 'border-light-primary');
+      document.getElementById('treat-btn-label').textContent = name + ' Gönder (' + cost + ' Altın)';
+    }
+
+    document.getElementById('treat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('treat-submit');
+      if (submitBtn.disabled) return;
+      totalCoins = Math.max(0, totalCoins - selectedCost);
+      document.getElementById('treat-coins').textContent = totalCoins.toLocaleString('tr-TR');
+      document.getElementById('treat-sent').hidden = false;
+      submitBtn.disabled = true;
+      submitBtn.classList.remove('bg-light-primary-container', 'text-light-on-primary-container');
+      submitBtn.classList.add('bg-light-surface-container', 'text-light-primary');
+      document.getElementById('treat-btn-label').textContent = 'İkram Gönderildi';
+    });
+  </script>
+
+
+</body></html>

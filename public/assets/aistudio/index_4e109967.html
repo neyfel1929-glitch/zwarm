@@ -1,0 +1,68 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stitch Önizleme</title><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{display:flex;height:100vh;background:#0f172a;color:#e2e8f0}
+aside{width:260px;overflow-y:auto;border-right:1px solid #1e293b;padding:12px;display:flex;flex-direction:column;gap:6px}
+aside button{text-align:left;padding:8px 10px;border:0;border-radius:8px;background:#1e293b;color:#e2e8f0;cursor:pointer;font-size:13px}
+aside button:hover,aside button.active{background:#3b82f6;color:#fff}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px}
+.bar{display:flex;gap:8px}.bar button{padding:6px 12px;border:0;border-radius:6px;background:#334155;color:#fff;cursor:pointer;font-size:12px}
+iframe{width:390px;height:844px;max-height:85vh;border:0;border-radius:20px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+iframe.full{width:100%;height:100%;max-height:none;border-radius:8px}
+</style></head><body>
+<aside><button onclick="load('a_l_ve_tan_t_m/code.html', this)">a l ve tan t m</button>
+<button onclick="load('anl_k_mek_n_karesi/code.html', this)">anl k mek n karesi</button>
+<button onclick="load('anl_k_mikro_bulu_ma/code.html', this)">anl k mikro bulu ma</button>
+<button onclick="load('anl_k_mini_etkinlikler/code.html', this)">anl k mini etkinlikler</button>
+<button onclick="load('arkada_check_in_ak/code.html', this)">arkada check in ak</button>
+<button onclick="load('arkada_l_k_serileri_ve_durum_notu/code.html', this)">arkada l k serileri ve durum notu</button>
+<button onclick="load('arkada_lar_ve_ke_fet/code.html', this)">arkada lar ve ke fet</button>
+<button onclick="load('arkada_profili/code.html', this)">arkada profili</button>
+<button onclick="load('arkada_sohbeti/code.html', this)">arkada sohbeti</button>
+<button onclick="load('ayarlar_ve_gizlilik/code.html', this)">ayarlar ve gizlilik</button>
+<button onclick="load('ba_kanl_klar_ve_yar/code.html', this)">ba kanl klar ve yar</button>
+<button onclick="load('bildirimler_ve_i_stekler/code.html', this)">bildirimler ve i stekler</button>
+<button onclick="load('buz_k_r_c_masa_oyunu/code.html', this)">buz k r c masa oyunu</button>
+<button onclick="load('check_in_ba_ar_ve_alt_nlar/code.html', this)">check in ba ar ve alt nlar</button>
+<button onclick="load('check_in_detay_ve_yorumlar/code.html', this)">check in detay ve yorumlar</button>
+<button onclick="load('check_in_ge_mi_i/code.html', this)">check in ge mi i</button>
+<button onclick="load('check_in_olu_tur/code.html', this)">check in olu tur</button>
+<button onclick="load('ehir_ke_if_pasaportu/code.html', this)">ehir ke if pasaportu</button>
+<button onclick="load('ekip_kur_ve_gece_rotas/code.html', this)">ekip kur ve gece rotas</button>
+<button onclick="load('el_salla_ve_tan_ma_i_ste_i/code.html', this)">el salla ve tan ma i ste i</button>
+<button onclick="load('g_venli_eve_d_n/code.html', this)">g venli eve d n</button>
+<button onclick="load('gizli_be_eni_ve_k_v_lc_m/code.html', this)">gizli be eni ve k v lc m</button>
+<button onclick="load('gizli_men_ve_i_pu_lar/code.html', this)">gizli men ve i pu lar</button>
+<button onclick="load('haftal_k_ehir_zeti/code.html', this)">haftal k ehir zeti</button>
+<button onclick="load('haftal_k_g_revler_ve_d_ller/code.html', this)">haftal k g revler ve d ller</button>
+<button onclick="load('i_letme_kampanya_paneli/code.html', this)">i letme kampanya paneli</button>
+<button onclick="load('i_statistikler_ve_kategoriler/code.html', this)">i statistikler ve kategoriler</button>
+<button onclick="load('ifremi_unuttum/code.html', this)">ifremi unuttum</button>
+<button onclick="load('k_rasyon_listeler_ve_koleksiyonlar/code.html', this)">k rasyon listeler ve koleksiyonlar</button>
+<button onclick="load('kahve_ve_i_kram_g_nder/code.html', this)">kahve ve i kram g nder</button>
+<button onclick="load('kar_lama_ve_giri/code.html', this)">kar lama ve giri</button>
+<button onclick="load('kartma_alb_m_ve_y_kseltmeler/code.html', this)">kartma alb m ve y kseltmeler</button>
+<button onclick="load('kay_t_ol/code.html', this)">kay t ol</button>
+<button onclick="load('liderlik_s_ralamas/code.html', this)">liderlik s ralamas</button>
+<button onclick="load('mek_n_canl_enerjisi_ve_hik_yeler/code.html', this)">mek n canl enerjisi ve hik yeler</button>
+<button onclick="load('mek_n_duvar_ve_anketler/code.html', this)">mek n duvar ve anketler</button>
+<button onclick="load('mek_n_f_rsatlar_ve_d_ller/code.html', this)">mek n f rsatlar ve d ller</button>
+<button onclick="load('mek_n_i_i_canl_oda/code.html', this)">mek n i i canl oda</button>
+<button onclick="load('mek_n_i_i_tan_ma_radar/code.html', this)">mek n i i tan ma radar</button>
+<button onclick="load('mek_n_k_sa_videolar_reels/code.html', this)">mek n k sa videolar reels</button>
+<button onclick="load('mekan_detay_ve_arama/code.html', this)">mekan detay ve arama</button>
+<button onclick="load('ortak_m_zik_kutusu/code.html', this)">ortak m zik kutusu</button>
+<button onclick="load('ortak_zevkler_ve_e_le_meler/code.html', this)">ortak zevkler ve e le meler</button>
+<button onclick="load('planlar_ve_mesajlar/code.html', this)">planlar ve mesajlar</button>
+<button onclick="load('profil_kartmalar_ve_mayorship/code.html', this)">profil kartmalar ve mayorship</button>
+<button onclick="load('profili_d_zenle/code.html', this)">profili d zenle</button>
+<button onclick="load('sosyal_ke_if_ve_rehberler/code.html', this)">sosyal ke if ve rehberler</button>
+<button onclick="load('swarm_alt_n_d_kk_n/code.html', this)">swarm alt n d kk n</button>
+<button onclick="load('tam_ekran_harita/code.html', this)">tam ekran harita</button>
+<button onclick="load('yeni_mekan_ekle/code.html', this)">yeni mekan ekle</button>
+</aside>
+<main><div class="bar"><button onclick="f.classList.remove('full')">Mobil (390px)</button><button onclick="f.classList.add('full')">Tam Ekran</button><a id="ext" target="_blank" style="color:#93c5fd;font-size:12px;align-self:center;margin-left:8px">Yeni sekmede aç ↗</a></div><iframe id="f" src="a_l_ve_tan_t_m/code.html"></iframe></main>
+<script>
+const f=document.getElementById('f'),ext=document.getElementById('ext');
+function load(src,btn){f.src=src;ext.href=src;document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+const firstBtn=document.querySelector('aside button');if(firstBtn)firstBtn.click();
+</script></body></html>
